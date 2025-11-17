@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Updated Premium Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoMart — Cars For Sale</title>
+  <meta name="description" content="Simple responsive car marketplace template — HTML + CSS" />
+  <style>
+    /* Reset & base */
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --muted:#6b7280; --accent:#0ea5a4; --accent-2:#0369a1; --glass: rgba(255,255,255,0.6);
+      --radius:12px; --shadow: 0 6px 18px rgba(11,15,20,0.08);
+      font-family: 'Montserrat', sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#eef3f9);color:#0f172a}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Layout */
+    .container{max-width:1100px;margin:28px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{font-weight:600;color:var(--muted)}
+
+    /* Hero */
+    .hero{margin-top:20px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));border-radius:16px;padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:center}
+    .hero h1{margin:0;font-size:28px;line-height:1.05}
+    .hero p{color:var(--muted);margin:8px 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:10px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{background:transparent;border:2px solid rgba(3,105,161,0.08);color:var(--accent-2);font-weight:600}
+
+    /* Filters */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .select{padding:10px 12px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.04)}
+
+    /* Listings */
+    .listings{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(2,6,23,0.04)}
+    .car-image{height:160px;border-radius:10px;overflow:hidden}
+    .meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+    .car-title{font-weight:700}
+    .price{font-weight:800;color:var(--accent-2)}
+    .specs{color:var(--muted);font-size:13px;margin-top:8px}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:linear-gradient(90deg,rgba(14,165,164,0.1),rgba(3,105,161,0.06));color:var(--accent-2);font-weight:700;font-size:12px}
+
+    /* Sidebar */
+    .sidebar{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));padding:18px;border-radius:12px}
+    .search{display:flex;gap:8px;margin-bottom:12px}
+    .input, .textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(2,6,23,0.06);font-size:14px}
+    .textarea{height:90px;resize:vertical}
+
+    /* Footer */
+    footer{margin-top:30px;padding:18px;border-radius:12px;background:transparent;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:1000px){.listings{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr 300px}}
+    @media (max-width:700px){.container{padding:12px}.hero{grid-template-columns:1fr;gap:12px}.listings{grid-template-columns:1fr}.logo{width:40px;height:40px}.brand span{display:none}
+      nav{display:none}}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:10px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AM</div>
+        <div>
+          <div style="font-weight:800">AutoMart</div>
+          <div class="muted" style="font-size:13px">Trusted cars, transparent deals</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#listings">Cars</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Simple Slideshow -->
+    <div class="slideshow">
+      <div class="slides fade"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=60"></div>
+      <div class="slides fade"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1100&q=60"></div>
+      <div class="slides fade"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1100&q=60"></div>
+    </div>
+
+    <style>
+      .slideshow{max-width:1100px;margin:20px auto;position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+      .slides{display:none}
+      .slides img{width:100%;height:350px;object-fit:cover}
+      @keyframes fade{from{opacity:.4} to{opacity:1}}
+      .fade{animation-name:fade;animation-duration:1.5s}
+    </style>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Find your next car — new & used</h1>
+        <p>Browse verified listings, compare prices, and buy securely. Filter by make, year, budget and more.</p>
+        <div class="filters" role="region" aria-label="search filters">
+          <select class="select" aria-label="Make">
+            <option>All Makes</option>
+            <option>Toyota</option>
+            <option>Honda</option>
+            <option>Ford</option>
+            <option>BMW</option>
+          </select>
+          <select class="select" aria-label="Year">
+            <option>Any Year</option>
+            <option>2025 - 2020</option>
+            <option>2019 - 2015</option>
+            <option>2014 - 2010</option>
+          </select>
+          <select class="select" aria-label="Price range">
+            <option>Any Price</option>
+            <option>Under $10,000</option>
+            <option>$10,000 - $25,000</option>
+            <option>$25,000 +</option>
+          </select>
+          <button class="btn btn-primary">Search</button>
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-labelledby="sidebar-head">
+        <h3 id="sidebar-head">Sell your car</h3>
+        <p class="muted" style="margin-top:6px;font-size:13px">List your car fast — get messages from buyers today.</p>
+        <form id="sellForm" style="margin-top:12px">
+          <input class="input" placeholder="Your name" required />
+          <input class="input" placeholder="Phone / Email" style="margin-top:8px" required />
+          <textarea class="textarea" placeholder="Car details: make, model, year, kms" required></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn btn-primary" type="submit">List Car</button>
+            <button class="btn btn-outline" type="button">How it works</button>
+          </div>
+        </form>
+      </aside>
+    </section>
+
+    <main>
+      <section id="listings" aria-label="Car listings">
+        <h2 style="margin-top:28px">Featured cars</h2>
+        <div class="listings" role="list">
+
+          <!-- Card 1 -->
+          <article class="card" role="listitem">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=60" alt="Red sedan front view">
+            </div>
+            <div class="meta">
+              <div>
+                <div class="car-title">Toyota Corolla 2021</div>
+                <div class="specs">Automatic • 45,000 km • Petrol</div>
+              </div>
+              <div class="price">$15,900</div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span class="tag">Verified</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline">Details</button>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" role="listitem">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=1200&q=60" alt="Black SUV parked">
+            </div>
+            <div class="meta">
+              <div>
+                <div class="car-title">Honda CR-V 2019</div>
+                <div class="specs">Automatic • 70,000 km • Diesel</div>
+              </div>
+              <div class="price">$18,250</div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span class="tag">1 Owner</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline">Details</button>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" role="listitem">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=60" alt="Blue coupe side view">
+            </div>
+            <div class="meta">
+              <div>
+                <div class="car-title">BMW 320i 2018</div>
+                <div class="specs">Manual • 60,000 km • Petrol</div>
+              </div>
+              <div class="price">$22,000</div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span class="tag">Certified</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline">Details</button>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Extra Car Added -->
+          <article class="card" role="listitem">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1200&q=60" alt="Sports car">
+            </div>
+            <div class="meta">
+              <div>
+                <div class="car-title">Nissan GTR 2016</div>
+                <div class="specs">Automatic • 30,000 km • Petrol</div>
+              </div>
+              <div class="price">$65,000</div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span class="tag">Sports</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline">Details</button>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 (example) -->
+          <article class="card" role="listitem">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=60" alt="White hatchback">
+            </div>
+            <div class="meta">
+              <div>
+                <div class="car-title">Suzuki Swift 2017</div>
+                <div class="specs">Automatic • 90,000 km • Petrol</div>
+              </div>
+              <div class="price">$8,400</div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span class="tag">Budget</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline">Details</button>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card" role="listitem">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=60" alt="Luxury sedan">
+            </div>
+            <div class="meta">
+              <div>
+                <div class="car-title">Mercedes C-Class 2020</div>
+                <div class="specs">Automatic • 35,000 km • Petrol</div>
+              </div>
+              <div class="price">$28,500</div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span class="tag">Premium</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline">Details</button>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="card" role="listitem">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=60" alt="Compact crossover">
+            </div>
+            <div class="meta">
+              <div>
+                <div class="car-title">Ford EcoSport 2016</div>
+                <div class="specs">Manual • 120,000 km • Diesel</div>
+              </div>
+              <div class="price">$7,900</div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span class="tag">Negotiable</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline">Details</button>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="about" style="margin-top:28px">
+        <h2>About AutoMart</h2>
+        <p class="muted">AutoMart is a demo marketplace template. This page is static HTML/CSS — to make it dynamic you can add a backend (Node/PHP/Python) or integrate with a headless CMS and a database to store listings, handle user logins and messages.</p>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <h2>Contact</h2>
+        <p class="muted">Questions? Contact us on <strong>WhatsApp</strong>:
+        <a href="https://wa.me/00000000000" style="font-weight:700;color:#25D366">💬 WhatsApp</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> AutoMart — All rights reserved</div>
+      <div class="muted">Made with ♥ for car lovers</div>
+    </footer>
+  </div>
+
+  <script>
+    // Small JS for demo behavior (optional): prevent real submission
+    document.getElementById('sellForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you! Your listing request has been received (demo).');
+      this.reset();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+<!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/00000000000" class="whatsapp-float" aria-label="Chat on WhatsApp">💬</a>
+
+  <style>
+    .whatsapp-float{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:#25D366;
+      color:white;
+      font-size:26px;
+      padding:14px 16px;
+      border-radius:50%;
+      box-shadow:0 4px 10px rgba(0,0,0,0.3);
+      z-index:999;
+    }
+  </style>
+
+</body>
+</html>
